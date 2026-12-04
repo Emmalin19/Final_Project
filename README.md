@@ -1,3 +1,18 @@
-# Final_Project
+# Final Project - Reaction Time
 
-# This project is a two-player reaction time game built using two Raspberry Pis and programmed in Python. The game combines physical computing, networking, and real-time user interaction to test a player’s speed and accuracy. Player 1 interacts with the game using physical controls, including a joystick, button, and LEDs, while Player 2 uses an SSH terminal on a second Raspberry Pi to start the game, adjust the difficulty, and monitor reaction-time statistics over a Wi-Fi connection. During each 30-second round, random LED prompts are displayed, and the player must respond with the correct input as quickly as possible. Correct responses increase the player’s score and cause future prompts to appear faster, while incorrect responses or missed prompts are indicated by flashing LEDs and terminal messages. The game track’s reaction times in milliseconds and displays real-time logs and match statistics through the SSH terminal. At the end of the round, the final score and performance statistics are shown to the players. This project demonstrates practical applications for embedded systems, GPIO programming, networking, and human-computer interaction. Similar reaction-based systems can be used for athletic training, gaming performance improvement, educational demonstrations, industrial safety training, cognitive research, and rehabilitation exercises that help users improve reflexed, coordination, and response times.
+## Hardware Setup
+
+### Parts List
+
+- 2 x Raspberry Pi
+- 1 X Joystick
+- 1 x Push button
+- 3 x 330Ω Resistors
+- 3 x LEDs
+- 20 x Wires
+
+## Software
+
+To run the reaction game:
+
+
