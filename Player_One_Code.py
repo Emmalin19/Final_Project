@@ -25,77 +25,84 @@ COMBO_TIME = 0.2
 ROUND_TIME = 30
 #reaction time window
 reaction_window = 1.0
-def turn_off_all_leds():
-#turn every LED off
-for led in leds:
-led.off()
+  def turn_off_all_leds():
+  #turn every LED off
+    for led in leds:
+      led.off()
 
 def flash_all_leds():
 #flash all LEDs 3 times, this is for wrong or missed answers
-for i in range(3):
-for led in leds:
-led.on()
-time.sleep(0.1)
-turn_off_all_leds()
-time.sleep(0.1)
+  for i in range(3):
+    for led in leds:
+      led.on()
+    time.sleep(0.1)
+    turn_off_all_leds()
+    time.sleep(0.1)
 
 def joystick_DOWN():
 #true when joystick pushed down
-return joystick_x.value > DOWN_LIMIT
+  return joystick_x.value > DOWN_LIMIT
 
 def read_input():
 #reads what the player is doing
-DOWN = joystick_DOWN()
-pressed = button.is_pressed
-if DOWN and pressed:
-#both actions
-return 2
-if DOWN:
-#just down
-return 0
-if pressed:
-#button
-return 1
-return -1
+  DOWN = joystick_DOWN()
+  pressed = button.is_pressed
+  if DOWN and pressed:
+    #both actions
+    return 2
+  if DOWN:
+    #just down
+    return 0
+  if pressed:
+  #button
+    return 1
+  return -1
 
 def send_to_player2(text):
-#sends message to player 2
-print(text)
-connection.send((text + "").encode())
+  #sends message to player 2
+  print(text)
+  connection.send((text + "").encode())
 
 def wait_for_release():
-#waiting for button to be released
-while read_input() != -1:
-time.sleep(0.01)
+  #waiting for button to be released
+  while read_input() != -1:
+    time.sleep(0.01)
 
 def play_round(window):
-#starting values
-score = 0
-wrong = 0
-missed = 0
-#list of reaction times
-reaction_times = []
-send_to_player2("ROUND STARTED! You have 30 seconds.")
-time.sleep(1)
-round_start = time.time()
-#keep going until 30 seconds have passed
-while time.time() - round_start < ROUND_TIME:
-#random.uniform is used to pick a random time to wait before the next prompt comes up
-# https://docs.python.org/3/library/random.html#random.uniform
-time.sleep(random.uniform(0.5, 1.2))
-#random.randint used to pick a random LED to light up
-#https://docs.python.org/3/library/random.html#random.randint
-choice = random.randint(0, len(names) - 1)
-leds[choice].on()
-#start the reaction timer
-prompt_start = time.time()
-pressed = -1
-#wait for player action
-while time.time() - prompt_start < window and pressed == -1:
-pressed = read_input()
-time.sleep(0.001)
-#calculate the time of reaction in milliseconds
-reaction_ms = (time.time() - prompt_start) * 1000
+  #starting values
+  score = 0
+  wrong = 0
+  missed = 0
+  #list of reaction times
+  reaction_times = []
+
+  send_to_player2("ROUND STARTED! You have 30 seconds.")
+  time.sleep(1)
+
+  round_start = time.time()
+
+  #keep going until 30 seconds have passed
+  while time.time() - round_start < ROUND_TIME:
+    #random.uniform is used to pick a random time to wait before the next prompt comes up
+    #https://docs.python.org/3/library/random.html#random.uniform
+    time.sleep(random.uniform(0.5, 1.2))
+    
+    #random.randint used to pick a random LED to light up
+    #https://docs.python.org/3/library/random.html#random.randint
+    choice = random.randint(0, len(names) - 1)
+    leds[choice].on()
+
+    #start the reaction timer
+    prompt_start = time.time()
+    pressed = -1
+
+    #wait for player action
+    while time.time() - prompt_start < window and pressed == -1:
+      pressed = read_input()
+      time.sleep(0.001)
+      
+    #calculate the time of reaction in milliseconds
+    reaction_ms = (time.time() - prompt_start) * 1000
 #small buffer for checking concurrent inputs
 combo_start = time.time()
 while pressed != -1 and pressed != 2 and time.time() - combo_start < COMBO_TIME:
